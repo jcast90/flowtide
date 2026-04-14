@@ -1,0 +1,58 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e4]:
+    - complementary [ref=e5]:
+      - generic [ref=e7]:
+        - img [ref=e9]
+        - generic [ref=e11]: Flowtide
+      - separator [ref=e12]
+      - navigation [ref=e14]:
+        - link "Flows" [ref=e15] [cursor=pointer]:
+          - /url: /dashboard/flows
+          - img [ref=e16]
+          - generic [ref=e21]: Flows
+        - link "Flows [Id]" [ref=e23] [cursor=pointer]:
+          - /url: /dashboard/flows/[id]
+          - img [ref=e24]
+          - generic [ref=e29]: Flows [Id]
+        - link "Runs" [ref=e30] [cursor=pointer]:
+          - /url: /dashboard/runs
+          - img [ref=e31]
+          - generic [ref=e36]: Runs
+        - link "Triggers" [ref=e37] [cursor=pointer]:
+          - /url: /dashboard/triggers
+          - img [ref=e38]
+          - generic [ref=e43]: Triggers
+      - separator [ref=e44]
+      - button "JD John Doe john@example.com" [ref=e46] [cursor=pointer]:
+        - generic [ref=e48]: JD
+        - generic [ref=e49]:
+          - generic [ref=e50]: John Doe
+          - generic [ref=e51]: john@example.com
+    - main [ref=e52]:
+      - generic [ref=e54]:
+        - heading "Flows" [level=1] [ref=e55]
+        - generic [ref=e56]:
+          - generic [ref=e57]:
+            - generic [ref=e59]: Total Records
+            - paragraph [ref=e61]: "0"
+          - generic [ref=e62]:
+            - generic [ref=e64]: Last 24h
+            - paragraph [ref=e66]: "0"
+          - generic [ref=e67]:
+            - generic [ref=e69]: Last 7 Days
+            - paragraph [ref=e71]: "0"
+          - generic [ref=e72]:
+            - generic [ref=e74]: By Status
+            - paragraph [ref=e76]: —
+        - generic [ref=e77]:
+          - img [ref=e78]
+          - textbox "Search..." [ref=e81]
+        - generic [ref=e82]:
+          - img [ref=e83]
+          - paragraph [ref=e85]: No data yet
+          - paragraph [ref=e86]: Data will appear here once records are created.
+  - alert [ref=e87]
+```

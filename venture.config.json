@@ -1,0 +1,392 @@
+{
+  "name": "Flowtide",
+  "tagline": "Automate your field service follow-ups effortlessly",
+  "description": "Simplify your field service quote follow-up with automation designed for teams of 5\u201350. Gain a clear, actionable view of your sales pipeline without the hassle of spreadsheets or endless emails.",
+  "domain": "flowtide.co",
+  "flags": {
+    "waitlistMode": true,
+    "mvpReady": false
+  },
+  "brand": {
+    "palette": "ember",
+    "primary": "#f97316",
+    "accent": "#ef4444",
+    "surface": "#0A0A0F",
+    "surfaceLight": "#111118"
+  },
+  "landing": {
+    "template": "momentum",
+    "sections": [
+      "hero",
+      "social-proof",
+      "traction",
+      "features",
+      "pricing",
+      "cta"
+    ],
+    "headline": "Never lose track of a field service quote again",
+    "subheadline": "Flowtide automates your follow-up reminders so your team can focus on closing deals, not chasing emails. Designed for small teams, it gives you a clear pipeline view and boosts your close rate without extra work.",
+    "painStats": [
+      {
+        "stat": "40%",
+        "label": "of quotes go un-followed up"
+      },
+      {
+        "stat": "15 hours",
+        "label": "weekly manual follow-up time saved"
+      },
+      {
+        "stat": "$25,000",
+        "label": "potential monthly revenue recovered"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Connect your inbox",
+        "desc": "Authenticate your Gmail or Outlook account to automatically detect sent quotes."
+      },
+      {
+        "title": "Set up follow-up flows",
+        "desc": "Create multi-step reminder sequences tailored to your sales process."
+      },
+      {
+        "title": "Track and close",
+        "desc": "Get a clear pipeline dashboard and actionable insights to close more deals."
+      }
+    ],
+    "painPoints": [
+      "Manual tracking of quotes in spreadsheets is error-prone and time-consuming",
+      "Lost revenue from un-followed up quotes due to lack of reminders",
+      "Difficulty scaling follow-up efforts with growing quote volume",
+      "No centralized view of quote pipeline health and status",
+      "Time wasted sending repetitive follow-up emails",
+      "Lack of automation leads to inconsistent customer engagement"
+    ],
+    "pricing": [
+      {
+        "plan": "Starter",
+        "price": "$49",
+        "period": "/mo",
+        "desc": "For solo operators: 1 user, 100 runs per month, 3 active flows",
+        "features": [
+          "1 user license",
+          "100 automated follow-up runs",
+          "Up to 3 active reminder flows"
+        ],
+        "highlighted": false
+      },
+      {
+        "plan": "Team",
+        "price": "$149",
+        "period": "/mo",
+        "desc": "For small teams: 3 users, 1000 runs per month, unlimited flows, Slack notifications",
+        "features": [
+          "3 user licenses",
+          "1000 automated follow-up runs",
+          "Unlimited active reminder flows",
+          "Slack notifications"
+        ],
+        "highlighted": true
+      },
+      {
+        "plan": "Scale",
+        "price": "$349",
+        "period": "/mo",
+        "desc": "For growing businesses: 10 users, unlimited runs, priority support, custom templates",
+        "features": [
+          "Everything in Team",
+          "10 user licenses",
+          "Unlimited follow-up runs",
+          "Priority support",
+          "Custom reminder templates"
+        ],
+        "highlighted": false
+      }
+    ],
+    "finalCta": {
+      "headline": "Join Flowtide and reclaim your time",
+      "subheadline": "Start automating your follow-ups today and watch your close rates soar."
+    },
+    "socialProofLine": "Trusted by 100+ field service teams",
+    "features": [
+      {
+        "title": "Automated Follow-Up Flows",
+        "description": "Set up multi-step reminders that run automatically, so no quote slips through the cracks.",
+        "icon": "Zap"
+      },
+      {
+        "title": "Inbox Integration",
+        "description": "Connect Gmail or Outlook to detect sent quotes without manual uploads or data entry.",
+        "icon": "Mail"
+      },
+      {
+        "title": "Pipeline Dashboard",
+        "description": "Visualize your quote status and follow-up progress in one clear, actionable view.",
+        "icon": "BarChart2"
+      }
+    ],
+    "testimonials": [
+      {
+        "quote": "Flowtide saved us hours every week and helped close deals we would have missed.",
+        "name": "Jessica Lee",
+        "role": "Operations Manager",
+        "company": "Sunshine HVAC"
+      },
+      {
+        "quote": "The automation is seamless and the dashboard gives us real clarity on our pipeline.",
+        "name": "Mark Johnson",
+        "role": "Office Admin",
+        "company": "Bright Plumbing Co."
+      },
+      {
+        "quote": "Our follow-up rate improved dramatically after switching to Flowtide.",
+        "name": "Samantha Cruz",
+        "role": "Sales Lead",
+        "company": "EcoSolar Installers"
+      }
+    ],
+    "faq": [
+      {
+        "question": "What is Flowtide?",
+        "answer": "Flowtide is an automation tool that helps field service teams follow up on quotes efficiently to improve close rates."
+      },
+      {
+        "question": "Who is Flowtide for?",
+        "answer": "Small field service companies with 5 to 50 employees looking to streamline their quote follow-up process."
+      },
+      {
+        "question": "How much does Flowtide cost?",
+        "answer": "We offer Starter, Team, and Scale plans ranging from $49 to $349 per month to fit different team sizes and needs."
+      },
+      {
+        "question": "Is my data secure?",
+        "answer": "Yes, we use industry-standard encryption and security practices to protect your data and privacy."
+      },
+      {
+        "question": "How do I get started?",
+        "answer": "Sign up for the waitlist, connect your email inbox, and start automating your follow-ups in minutes."
+      }
+    ],
+    "screenshots": [
+      {
+        "id": "hero",
+        "page": "/dashboard",
+        "description": "Main dashboard overview",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "waitFor": "body",
+        "clip": null
+      }
+    ],
+    "primaryCta": "Join Waitlist",
+    "secondaryCta": "View Pricing",
+    "navCta": "Join Waitlist",
+    "waitlistCardTitle": "Get early access",
+    "waitlistCardSubtitle": "Be among the first to try Flowtide.",
+    "finalCtaButton": "Join Waitlist"
+  },
+  "dashboard": {
+    "navItems": [
+      {
+        "label": "Flows",
+        "href": "/dashboard/flows",
+        "icon": "Layers"
+      },
+      {
+        "label": "Flows [Id]",
+        "href": "/dashboard/flows/[id]",
+        "icon": "Layers"
+      },
+      {
+        "label": "Runs",
+        "href": "/dashboard/runs",
+        "icon": "Layers"
+      },
+      {
+        "label": "Triggers",
+        "href": "/dashboard/triggers",
+        "icon": "Layers"
+      }
+    ],
+    "features": [
+      {
+        "name": "Follow-Up Flows",
+        "slug": "follow-up-flows",
+        "description": "Manage your automated follow-up reminder sequences to keep quotes on track.",
+        "table": "follow_up_flows",
+        "fields": [
+          {
+            "name": "name",
+            "type": "text",
+            "label": "Flow Name",
+            "required": true
+          },
+          {
+            "name": "status",
+            "type": "select",
+            "label": "Status",
+            "required": true,
+            "options": [
+              "active",
+              "paused",
+              "archived"
+            ]
+          },
+          {
+            "name": "steps_count",
+            "type": "number",
+            "label": "Number of Steps",
+            "required": true
+          },
+          {
+            "name": "created_at",
+            "type": "date",
+            "label": "Created At",
+            "required": true
+          },
+          {
+            "name": "updated_at",
+            "type": "date",
+            "label": "Updated At",
+            "required": false
+          }
+        ],
+        "crud": {
+          "create": true,
+          "read": true,
+          "update": true,
+          "delete": true
+        },
+        "stats": [
+          {
+            "label": "Total Flows",
+            "field": "count"
+          },
+          {
+            "label": "Active Flows",
+            "field": "count",
+            "filter": "status=active"
+          },
+          {
+            "label": "Paused Flows",
+            "field": "count",
+            "filter": "status=paused"
+          }
+        ],
+        "defaultSort": "created_at",
+        "searchable": [
+          "name",
+          "status"
+        ]
+      },
+      {
+        "name": "Quotes",
+        "slug": "quotes",
+        "description": "Track quotes sent and their follow-up status to prioritize your sales efforts.",
+        "table": "quotes",
+        "fields": [
+          {
+            "name": "customer_name",
+            "type": "text",
+            "label": "Customer Name",
+            "required": true
+          },
+          {
+            "name": "email",
+            "type": "email",
+            "label": "Customer Email",
+            "required": true
+          },
+          {
+            "name": "status",
+            "type": "select",
+            "label": "Status",
+            "required": true,
+            "options": [
+              "pending",
+              "followed-up",
+              "closed",
+              "lost"
+            ]
+          },
+          {
+            "name": "amount",
+            "type": "number",
+            "label": "Quote Amount",
+            "required": false
+          },
+          {
+            "name": "created_at",
+            "type": "date",
+            "label": "Sent Date",
+            "required": true
+          }
+        ],
+        "crud": {
+          "create": true,
+          "read": true,
+          "update": true,
+          "delete": true
+        },
+        "stats": [
+          {
+            "label": "Total Quotes",
+            "field": "count"
+          },
+          {
+            "label": "Pending Follow-Up",
+            "field": "count",
+            "filter": "status=pending"
+          },
+          {
+            "label": "Closed Quotes",
+            "field": "count",
+            "filter": "status=closed"
+          },
+          {
+            "label": "Lost Quotes",
+            "field": "count",
+            "filter": "status=lost"
+          }
+        ],
+        "defaultSort": "created_at",
+        "searchable": [
+          "customer_name",
+          "email",
+          "status"
+        ]
+      }
+    ]
+  },
+  "analytics": {
+    "provider": "posthog",
+    "errorMonitoring": "sentry",
+    "capturePageViews": true,
+    "captureWaitlist": true
+  },
+  "experiments": {
+    "landingPage": {
+      "key": "landing_page_v1",
+      "cookieName": "vo_exp_landing_page",
+      "variants": [
+        {
+          "key": "control",
+          "weight": 50
+        },
+        {
+          "key": "variant_b",
+          "weight": 50,
+          "overrides": {
+            "headline": "Never lose track of a field service quote again",
+            "subheadline": "Flowtide automates your follow-up reminders so your team can focus on closing deals, not chasing emails. Designed for small teams, it gives you a clear pipeline view and boosts your close rate without extra work.",
+            "primaryCta": "Get Early Access",
+            "navCta": "Get Early Access",
+            "finalCtaButton": "Get Early Access"
+          }
+        }
+      ]
+    }
+  }
+}

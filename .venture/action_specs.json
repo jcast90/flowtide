@@ -1,0 +1,203 @@
+{
+  "actions": [
+    {
+      "verb": "connect-trigger",
+      "description": "Initiate OAuth install for Gmail or Outlook to connect user's email inbox for quote detection",
+      "http_method": "POST",
+      "archetype_hint": "workflow-automation",
+      "auth_required": true,
+      "inputs": [
+        {
+          "name": "provider",
+          "zod": "z.enum(['gmail', 'outlook'])",
+          "required": true
+        }
+      ],
+      "side_effects": [],
+      "response": {
+        "shape": "{ install_url: string }",
+        "status": 200
+      },
+      "source_quote": "API Route: /api/connect-trigger - Body { provider: 'gmail'|'outlook' }, response { install_url: string }"
+    },
+    {
+      "verb": "create-flow",
+      "description": "Create a new follow-up flow with name, trigger type, and ordered steps",
+      "http_method": "POST",
+      "archetype_hint": "workflow-automation",
+      "auth_required": true,
+      "inputs": [
+        {
+          "name": "name",
+          "zod": "z.string().min(1)",
+          "required": true
+        },
+        {
+          "name": "trigger_type",
+          "zod": "z.enum(['gmail_inbox','outlook_inbox','webhook','manual'])",
+          "required": true
+        },
+        {
+          "name": "steps",
+          "zod": "z.array(z.any())",
+          "required": true
+        }
+      ],
+      "side_effects": [
+        {
+          "kind": "db_insert",
+          "table": "flows"
+        }
+      ],
+      "response": {
+        "shape": "{ flowId: string }",
+        "status": 201
+      },
+      "source_quote": "API Route: /api/create-flow - Body { name, trigger_type, steps }, response { flowId }"
+    },
+    {
+      "verb": "trigger-flow",
+      "description": "Manually trigger a flow run for a specific quote subject and recipient email",
+      "http_method": "POST",
+      "archetype_hint": "workflow-automation",
+      "auth_required": true,
+      "inputs": [
+        {
+          "name": "flowId",
+          "zod": "z.string().uuid()",
+          "required": true
+        },
+        {
+          "name": "quoteSubject",
+          "zod": "z.string().min(1)",
+          "required": true
+        },
+        {
+          "name": "recipientEmail",
+          "zod": "z.string().email()",
+          "required": true
+        }
+      ],
+      "side_effects": [
+        {
+          "kind": "db_insert",
+          "table": "runs"
+        }
+      ],
+      "response": {
+        "shape": "{ runId: string, status: 'queued' }",
+        "status": 202
+      },
+      "source_quote": "API Route: /api/trigger-flow - Body { flowId, quoteSubject, recipientEmail }, response { runId, status: 'queued' }"
+    },
+    {
+      "verb": "pause-run",
+      "description": "Pause an in-progress flow run to stop further reminders",
+      "http_method": "POST",
+      "archetype_hint": "workflow-automation",
+      "auth_required": true,
+      "inputs": [
+        {
+          "name": "runId",
+          "zod": "z.string().uuid()",
+          "required": true
+        }
+      ],
+      "side_effects": [
+        {
+          "kind": "db_update",
+          "table": "runs"
+        }
+      ],
+      "response": {
+        "shape": "{ paused: true }",
+        "status": 200
+      },
+      "source_quote": "API Route: /api/pause-run - Body { runId }, response { paused: true }"
+    },
+    {
+      "verb": "retry-step",
+      "description": "Retry a failed step within a run by step index",
+      "http_method": "POST",
+      "archetype_hint": "workflow-automation",
+      "auth_required": true,
+      "inputs": [
+        {
+          "name": "runId",
+          "zod": "z.string().uuid()",
+          "required": true
+        },
+        {
+          "name": "stepIndex",
+          "zod": "z.number().int().nonnegative()",
+          "required": true
+        }
+      ],
+      "side_effects": [
+        {
+          "kind": "db_update",
+          "table": "run_steps"
+        }
+      ],
+      "response": {
+        "shape": "{ retried: true }",
+        "status": 200
+      },
+      "source_quote": "API Route: /api/retry-step - Body { runId, stepIndex }, response { retried: true }"
+    },
+    {
+      "verb": "view-run",
+      "description": "Retrieve a flow run and its steps by run ID",
+      "http_method": "GET",
+      "archetype_hint": "workflow-automation",
+      "auth_required": true,
+      "inputs": [
+        {
+          "name": "runId",
+          "zod": "z.string().uuid()",
+          "required": true
+        }
+      ],
+      "side_effects": [],
+      "response": {
+        "shape": "{ run: object, steps: object[] }",
+        "status": 200
+      },
+      "source_quote": "API Route: /api/view-run - Query ?runId=..., response { run, steps }"
+    },
+    {
+      "verb": "list-flows",
+      "description": "List all flows created by the authenticated user with summary info",
+      "http_method": "GET",
+      "archetype_hint": "workflow-automation",
+      "auth_required": true,
+      "inputs": [],
+      "side_effects": [],
+      "response": {
+        "shape": "{ flows: object[] }",
+        "status": 200
+      },
+      "source_quote": "Page: /dashboard/flows - shows list of flows with name, trigger type, last-run status, runs this week"
+    },
+    {
+      "verb": "list-runs",
+      "description": "List all flow runs with optional status filter for the authenticated user",
+      "http_method": "GET",
+      "archetype_hint": "workflow-automation",
+      "auth_required": true,
+      "inputs": [
+        {
+          "name": "status",
+          "zod": "z.enum(['queued','running','paused','completed','failed']).optional()",
+          "required": false
+        }
+      ],
+      "side_effects": [],
+      "response": {
+        "shape": "{ runs: object[] }",
+        "status": 200
+      },
+      "source_quote": "Page: /dashboard/runs - shows all runs with status filter chips"
+    }
+  ]
+}

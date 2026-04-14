@@ -1,0 +1,67 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e4]:
+    - complementary [ref=e5]:
+      - generic [ref=e7]:
+        - img [ref=e9]
+        - generic [ref=e11]: Flowtide
+      - separator [ref=e12]
+      - navigation [ref=e14]:
+        - link "Flows" [ref=e15] [cursor=pointer]:
+          - /url: /dashboard/flows
+          - img [ref=e16]
+          - generic [ref=e21]: Flows
+        - link "Flows [Id]" [ref=e22] [cursor=pointer]:
+          - /url: /dashboard/flows/[id]
+          - img [ref=e23]
+          - generic [ref=e28]: Flows [Id]
+        - link "Runs" [ref=e29] [cursor=pointer]:
+          - /url: /dashboard/runs
+          - img [ref=e30]
+          - generic [ref=e35]: Runs
+        - link "Triggers" [ref=e36] [cursor=pointer]:
+          - /url: /dashboard/triggers
+          - img [ref=e37]
+          - generic [ref=e42]: Triggers
+      - separator [ref=e44]
+      - button "JD John Doe john@example.com" [ref=e46] [cursor=pointer]:
+        - generic [ref=e48]: JD
+        - generic [ref=e49]:
+          - generic [ref=e50]: John Doe
+          - generic [ref=e51]: john@example.com
+    - main [ref=e52]:
+      - generic [ref=e54]:
+        - generic [ref=e55]:
+          - heading "Triggers" [level=1] [ref=e56]
+          - generic [ref=e57]: 0 records
+        - generic [ref=e58]:
+          - generic [ref=e59]:
+            - generic [ref=e61]: Total Triggers
+            - paragraph [ref=e63]: "0"
+          - generic [ref=e64]:
+            - generic [ref=e66]: Showing
+            - paragraph [ref=e68]: "0"
+          - generic [ref=e69]:
+            - generic [ref=e71]: Last 24h
+            - paragraph [ref=e73]: "0"
+          - generic [ref=e74]:
+            - generic [ref=e76]: By Status
+            - paragraph [ref=e78]: —
+        - generic [ref=e79]:
+          - generic [ref=e80]:
+            - img [ref=e81]
+            - textbox "Search triggers..." [ref=e84]
+          - button "Add Trigger" [ref=e85]:
+            - img
+            - text: Add Trigger
+        - generic [ref=e86]:
+          - img [ref=e87]
+          - paragraph [ref=e89]: No triggers found
+          - paragraph [ref=e90]: Get started by adding your first trigger.
+          - button "Add First Trigger" [ref=e91]:
+            - img
+            - text: Add First Trigger
+  - alert [ref=e92]
+```
